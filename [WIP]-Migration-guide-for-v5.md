@@ -20,7 +20,7 @@ The `stripe` gem no longer supports Ruby 2.1 and 2.2. The minimum required versi
 | `Charge#mark_as_fraudulent` | [`Charge.update`](https://stripe.com/docs/api/charges/update?lang=ruby) | Parameters: `fraud_details: { user_report: "fraudulent" }` |
 | `Charge#mark_as_safe` | [`Charge.update`](https://stripe.com/docs/api/charges/update?lang=ruby) | Parameters: `fraud_details: { user_report: "safe" })` |
 | `Charge#refund` | [`Refund.create`](https://stripe.com/docs/api/refunds/create?lang=ruby) | - |
-| `Charge#update_dispute` | [`Dispute.update`](https://stripe.com/docs/api/disputes/update?lang=ruby) | - |
+| `Charge#update_dispute` | [`Dispute.update`](https://stripe.com/docs/api/disputes/update?lang=ruby) | ID:  [`charge.dispute`](https://stripe.com/docs/api/charges/object?lang=ruby#charge_object-dispute) |
 | `Customer#add_invoice_item` | [`InvoiceItem.create`](https://stripe.com/docs/api/invoiceitems/create?lang=ruby) | - |
 | `Customer#invoices` | [`Invoice.list`](https://stripe.com/docs/api/invoices/list?lang=ruby) | - |
 | `Customer#invoice_items` | [`InvoiceItem.list`](https://stripe.com/docs/api/invoiceitems/list?lang=ruby) | - |
