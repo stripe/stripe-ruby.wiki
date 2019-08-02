@@ -11,12 +11,12 @@ Version 5 of the `stripe` Ruby gem contains a large number of changes. This guid
 
 | Removed method | Replacement method | Notes |
 |---|---|---|
-| `Charge#close_dispute` | `Dispute.close` | - |
-| `Charge#mark_as_fraudulent` | `Charge.update` | Parameters: `fraud_details: { user_report: "fraudulent" }` |
-| `Charge#mark_as_safe` | `Charge.update` | Parameters: `fraud_details: { user_report: "safe" })` |
-| `Charge#refund` | `Refund.create` | - |
-| `Charge#update_dispute` | `Dispute.update` | - |
-| `Customer#add_invoice_item` | `InvoiceItem.create` | - |
+| `Charge#close_dispute` | [`Dispute.close`](https://stripe.com/docs/api/disputes/close?lang=ruby) | - |
+| `Charge#mark_as_fraudulent` | [`Charge.update`](https://stripe.com/docs/api/charges/update?lang=ruby) | Parameters: `fraud_details: { user_report: "fraudulent" }` |
+| `Charge#mark_as_safe` | [`Charge.update`](https://stripe.com/docs/api/charges/update?lang=ruby) | Parameters: `fraud_details: { user_report: "safe" })` |
+| `Charge#refund` | [`Refund.create`](https://stripe.com/docs/api/refunds/create?lang=ruby) | - |
+| `Charge#update_dispute` | [`Dispute.update`](https://stripe.com/docs/api/disputes/update?lang=ruby) | - |
+| `Customer#add_invoice_item` | [`InvoiceItem.create`](https://stripe.com/docs/api/invoiceitems/create?lang=ruby) | - |
 | `Customer#invoices` | `Invoice.list` | - |
 | `Customer#invoice_items` | `InvoiceItem.list` | - |
 | `Customer#upcoming_invoice` | `Invoice.upcoming` | - |
