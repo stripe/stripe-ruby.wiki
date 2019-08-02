@@ -1,11 +1,16 @@
 Version 5 of the `stripe` Ruby gem contains a large number of changes. This guide will help you update your Stripe integration so that it keeps working as expected after you upgrade to v5.
 
 #### Table of Contents  
-- [Breaking changes](#breaking-changes)  
+- [Breaking changes](#breaking-changes)
+  - [Old Ruby versions](#old-ruby-versions)
   - [Removed methods](#removed-methods)
   - [Faraday removal](#faraday-removal)
 
 ## Breaking changes
+
+### Old Ruby versions
+
+The `stripe` gem no longer supports Ruby 2.1 and 2.2. The minimum required version is now Ruby 2.3.
 
 ### Removed methods
 
@@ -17,14 +22,14 @@ Version 5 of the `stripe` Ruby gem contains a large number of changes. This guid
 | `Charge#refund` | [`Refund.create`](https://stripe.com/docs/api/refunds/create?lang=ruby) | - |
 | `Charge#update_dispute` | [`Dispute.update`](https://stripe.com/docs/api/disputes/update?lang=ruby) | - |
 | `Customer#add_invoice_item` | [`InvoiceItem.create`](https://stripe.com/docs/api/invoiceitems/create?lang=ruby) | - |
-| `Customer#invoices` | `Invoice.list` | - |
-| `Customer#invoice_items` | `InvoiceItem.list` | - |
-| `Customer#upcoming_invoice` | `Invoice.upcoming` | - |
-| `Customer#charges` | `Charge.list` | - |
-| `Customer#create_upcoming_invoice` | `Invoice.create` | - |
-| `Customer#cancel_subscription` | `Subscription.cancel` | - |
-| `Customer#update_subscription` | `Subscription.update` | - |
-| `Customer#create_subscription` | `Subscription.create` | - |
+| `Customer#invoices` | [`Invoice.list`](https://stripe.com/docs/api/invoices/list?lang=ruby) | - |
+| `Customer#invoice_items` | [`InvoiceItem.list`](https://stripe.com/docs/api/invoiceitems/list?lang=ruby) | - |
+| `Customer#upcoming_invoice` | [`Invoice.upcoming`](https://stripe.com/docs/api/invoices/upcoming?lang=ruby) | - |
+| `Customer#charges` | [`Charge.list`](https://stripe.com/docs/api/charges/list?lang=ruby) | - |
+| `Customer#create_upcoming_invoice` | [`Invoice.create`](https://stripe.com/docs/api/invoices/create?lang=ruby) | - |
+| `Customer#cancel_subscription` | [`Subscription.delete`](https://stripe.com/docs/api/subscriptions/cancel?lang=ruby) | - |
+| `Customer#update_subscription` | [`Subscription.update`](https://stripe.com/docs/api/subscriptions/update?lang=ruby) | - |
+| `Customer#create_subscription` | [`Subscription.create`](https://stripe.com/docs/api/subscriptions/create?lang=ruby) | - |
 
 TODO:
 - [ ] complete
