@@ -4,6 +4,7 @@ Version 5 of the `stripe` Ruby gem contains a large number of changes. This guid
 - [Breaking changes](#breaking-changes)
   - [Old Ruby versions](#old-ruby-versions)
   - [Removed methods](#removed-methods)
+  - [Removed aliases](#removed-aliases)
   - [Faraday removal](#faraday-removal)
 
 ## Breaking changes
@@ -36,9 +37,9 @@ The `stripe` gem no longer supports Ruby 2.1 and 2.2. The minimum required versi
 | `Recipient#transfers` | [`Transfer.list`](https://stripe.com/docs/api/transfers/list?lang=ruby) | Parameters: `{recipient: recipient.id, ...}` |
 | `Source#delete` | [`Customer.detach_source`](https://stripe.com/docs/api/sources/detach?lang=ruby) | - |
 
-### Removed classes
+### Removed aliases
 
-The `FileUpload` has been removed. Use `File` instead. (Note that there is a [`File`](https://ruby-doc.org/core-2.6/File.html) class in Ruby's stdlib. You can use `Stripe::File` to remove ambiguity.)
+The `FileUpload` alias has been removed. Use `File` instead. (Note that there is a [`File`](https://ruby-doc.org/core-2.6/File.html) class in Ruby's stdlib. You can use `Stripe::File` to remove ambiguity.)
 
 ### Faraday removal
 
