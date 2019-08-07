@@ -16,24 +16,29 @@ The `stripe` gem no longer supports Ruby 2.1 and 2.2. The minimum required versi
 
 | Removed method | Replacement method | Notes |
 |---|---|---|
+| `*#all` | `*#list` | - | 
+| `Account#bank_account=` | [`Account#external_account=`](https://stripe.com/docs/api/accounts/update#update_account-external_account) | - |
+| `ApplicationFee#refund` | [`ApplicationFee.create_refund`](https://stripe.com/docs/api/fee_refunds/create?lang=ruby) | - |
 | `Charge#close_dispute` | [`Dispute.close`](https://stripe.com/docs/api/disputes/close?lang=ruby) | ID:  [`charge.dispute`](https://stripe.com/docs/api/charges/object?lang=ruby#charge_object-dispute) |
 | `Charge#mark_as_fraudulent` | [`Charge.update`](https://stripe.com/docs/api/charges/update?lang=ruby) | Parameters: `fraud_details: { user_report: "fraudulent" }` |
 | `Charge#mark_as_safe` | [`Charge.update`](https://stripe.com/docs/api/charges/update?lang=ruby) | Parameters: `fraud_details: { user_report: "safe" })` |
 | `Charge#refund` | [`Refund.create`](https://stripe.com/docs/api/refunds/create?lang=ruby) | - |
 | `Charge#update_dispute` | [`Dispute.update`](https://stripe.com/docs/api/disputes/update?lang=ruby) | ID:  [`charge.dispute`](https://stripe.com/docs/api/charges/object?lang=ruby#charge_object-dispute) |
 | `Customer#add_invoice_item` | [`InvoiceItem.create`](https://stripe.com/docs/api/invoiceitems/create?lang=ruby) | - |
-| `Customer#invoices` | [`Invoice.list`](https://stripe.com/docs/api/invoices/list?lang=ruby) | - |
-| `Customer#invoice_items` | [`InvoiceItem.list`](https://stripe.com/docs/api/invoiceitems/list?lang=ruby) | - |
-| `Customer#upcoming_invoice` | [`Invoice.upcoming`](https://stripe.com/docs/api/invoices/upcoming?lang=ruby) | - |
-| `Customer#charges` | [`Charge.list`](https://stripe.com/docs/api/charges/list?lang=ruby) | - |
-| `Customer#create_upcoming_invoice` | [`Invoice.create`](https://stripe.com/docs/api/invoices/create?lang=ruby) | - |
 | `Customer#cancel_subscription` | [`Subscription.delete`](https://stripe.com/docs/api/subscriptions/cancel?lang=ruby) | - |
-| `Customer#update_subscription` | [`Subscription.update`](https://stripe.com/docs/api/subscriptions/update?lang=ruby) | - |
+| `Customer#charges` | [`Charge.list`](https://stripe.com/docs/api/charges/list?lang=ruby) | - |
 | `Customer#create_subscription` | [`Subscription.create`](https://stripe.com/docs/api/subscriptions/create?lang=ruby) | - |
+| `Customer#create_upcoming_invoice` | [`Invoice.create`](https://stripe.com/docs/api/invoices/create?lang=ruby) | - |
+| `Customer#invoice_items` | [`InvoiceItem.list`](https://stripe.com/docs/api/invoiceitems/list?lang=ruby) | - |
+| `Customer#invoices` | [`Invoice.list`](https://stripe.com/docs/api/invoices/list?lang=ruby) | - |
+| `Customer#upcoming_invoice` | [`Invoice.upcoming`](https://stripe.com/docs/api/invoices/upcoming?lang=ruby) | - |
+| `Customer#update_subscription` | [`Subscription.update`](https://stripe.com/docs/api/subscriptions/update?lang=ruby) | - |
+| `Recipient#transfers` | [`Transfer.list`](https://stripe.com/docs/api/transfers/list?lang=ruby) | Parameters: `{recipient: recipient.id}` |
+| `Source#delete` | [`Customer.detach_source`](https://stripe.com/docs/api/sources/detach?lang=ruby) | - |
 
-TODO:
-- [ ] complete
-- [ ] add links to API reference for replacement methods
+### Removed classes
+
+The `FileUpload` has been removed. Use `File` instead. (Note that there is a [`File`](https://ruby-doc.org/core-2.6/File.html) class in Ruby's stdlib. You can use `Stripe::File` to remove ambiguity.)
 
 ### Faraday removal
 
