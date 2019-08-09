@@ -43,4 +43,12 @@ The `FileUpload` alias has been removed. Use `File` instead. (Note that there is
 
 ### Faraday removal
 
-TODO
+Faraday has been replaced by Ruby's built-in `Net::HTTP` module. The library will still behave the same, but some of the old properties on `StripeClient` have been removed or changed type, and you may need to update your integration if you were using them.
+
+Specifically:
+
+* Connections should not only be configured by using top-level configuration like `Stripe.api_base`, `Stripe.ca_store`, `Stripe.proxy`, and `Stripe. verify_ssl_certs`. All of these remain unchanged.
+* `StripeClient.conn` and `StripeClient.default_conn` have been removed. There's no longer a way to create a customized connection, so use the properties above instead of setting your own.
+* Likewise, thread-local store for these values has also been removed like `Thread.current[:stripe_client_default_conn]`.
+* `StripeClient`'s constructor now takes a connection manager instead of a connection. You shouldn't ever need to manually instantiate a `StripeClient`.
+* Connections are now persistent by default, so there's no need to configure a specific adapter as you may have done with Faraday.
