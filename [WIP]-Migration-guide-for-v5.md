@@ -52,3 +52,5 @@ Specifically:
 * Likewise, thread-local store for these values has also been removed like `Thread.current[:stripe_client_default_conn]`.
 * `StripeClient`'s constructor now takes a connection manager instead of a connection. You shouldn't ever need to manually instantiate a `StripeClient`.
 * Connections are now persistent by default, so there's no need to configure a specific adapter as you may have done with Faraday.
+* If you were overriding connections to use Faraday's Rack adapter, consider using [webmock](https://github.com/bblimke/webmock) instead.
+* There is no direct replacement for Faraday middleware. If you were using it for something that's difficult to reimplement under the new system, [open an issue](https://github.com/stripe/stripe-ruby/issues/new) and we'll take a closer look to see if we can come up with an alternative.
