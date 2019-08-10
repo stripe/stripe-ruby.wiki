@@ -17,7 +17,7 @@ The `stripe` gem no longer supports Ruby 2.1 and 2.2. The minimum required versi
 
 | Removed method | Replacement method | Notes |
 |---|---|---|
-| `*#all` | `*#list` | - | 
+| `*.all` | `*.list` | - | 
 | `Account#bank_account=` | [`Account#external_account=`](https://stripe.com/docs/api/accounts/update?lang=ruby#update_account-external_account) | - |
 | `ApplicationFee#refund` | [`ApplicationFee.create_refund`](https://stripe.com/docs/api/fee_refunds/create?lang=ruby) | - |
 | `Charge#close_dispute` | [`Dispute.close`](https://stripe.com/docs/api/disputes/close?lang=ruby) | ID:  [`charge.dispute`](https://stripe.com/docs/api/charges/object?lang=ruby#charge_object-dispute) |
