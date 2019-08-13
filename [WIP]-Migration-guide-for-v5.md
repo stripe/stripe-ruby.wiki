@@ -36,6 +36,7 @@ The `stripe` gem no longer supports Ruby 2.1 and 2.2. The minimum required versi
 | `Customer#update_subscription` | [`Subscription.update`](https://stripe.com/docs/api/subscriptions/update?lang=ruby) | ID: [`customer.subscriptions.data[0].id`](https://stripe.com/docs/api/customers/object?lang=ruby#customer_object-subscriptions-data) |
 | `Recipient#transfers` | [`Transfer.list`](https://stripe.com/docs/api/transfers/list?lang=ruby) | Parameters: `{recipient: recipient.id, ...}` |
 | `Source#delete` | [`Customer.detach_source`](https://stripe.com/docs/api/sources/detach?lang=ruby) | - |
+| `UsageRecord.create` | `SubscriptionItem.create_usage_record` | - |
 
 ### Removed aliases
 
