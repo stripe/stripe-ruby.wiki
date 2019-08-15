@@ -3,8 +3,8 @@ Version 5 of the `stripe` Ruby gem contains a large number of changes. This guid
 #### Table of Contents  
 - [Breaking changes](#breaking-changes)
   - [Old Ruby versions](#old-ruby-versions)
+  - [Removed classes](#removed-classes)
   - [Removed methods](#removed-methods)
-  - [Removed aliases](#removed-aliases)
   - [Faraday removal](#faraday-removal)
 
 ## Breaking changes
@@ -12,6 +12,13 @@ Version 5 of the `stripe` Ruby gem contains a large number of changes. This guid
 ### Old Ruby versions
 
 The `stripe` gem no longer supports Ruby 2.1 and 2.2. The minimum required version is now Ruby 2.3.
+
+### Removed classes
+
+| Removed class | Replacement class | Notes |
+|---|---|---|
+| `FileUpload` | [`File`](https://stripe.com/docs/api/files/create?lang=ruby) | There is a [`File`](https://ruby-doc.org/core-2.6/File.html) class in Ruby's stdlib. You can use `Stripe::File` to remove ambiguity. |
+| `IssuerFraudWarning` | [`Radar::EarlyFraudWarning`](https://stripe.com/docs/api/early_fraud_warnings/retrieve?lang=ruby) | - | 
 
 ### Removed methods
 
@@ -37,10 +44,6 @@ The `stripe` gem no longer supports Ruby 2.1 and 2.2. The minimum required versi
 | `Recipient#transfers` | [`Transfer.list`](https://stripe.com/docs/api/transfers/list?lang=ruby) | Parameters: `{recipient: recipient.id, ...}` |
 | `Source#delete` | [`Customer.detach_source`](https://stripe.com/docs/api/sources/detach?lang=ruby) | - |
 | `UsageRecord.create` | `SubscriptionItem.create_usage_record` | - |
-
-### Removed aliases
-
-The `FileUpload` alias has been removed. Use `File` instead. (Note that there is a [`File`](https://ruby-doc.org/core-2.6/File.html) class in Ruby's stdlib. You can use `Stripe::File` to remove ambiguity.)
 
 ### Faraday removal
 
