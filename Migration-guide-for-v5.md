@@ -51,7 +51,7 @@ Faraday has been replaced by Ruby's built-in `Net::HTTP` module. The library wil
 
 Specifically:
 
-* Connections should only be configured by using top-level configuration like `Stripe.api_base`, `Stripe.ca_store`, `Stripe.proxy`, and `Stripe. verify_ssl_certs`. Behavior of all these properties remains unchanged.
+* Connections should only be configured by using top-level configuration like `Stripe.api_base`, `Stripe.ca_store`, `Stripe.proxy`, and `Stripe.verify_ssl_certs`. Behavior of all these properties remains unchanged.
 * `StripeClient.conn` and `StripeClient.default_conn` have been removed. There's no longer a way to create a customized connection, so use the properties above instead of creating a connection to set your own.
 * Likewise, thread-local store for these values has also been removed like `Thread.current[:stripe_client_default_conn]`.
 * `StripeClient`'s constructor now takes a connection manager instead of a connection. You shouldn't ever need to manually instantiate a `StripeClient`.
