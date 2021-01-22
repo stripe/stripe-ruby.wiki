@@ -18,7 +18,7 @@ The `stripe` gem no longer supports Ruby 2.1 and 2.2. The minimum required versi
 | Removed class | Replacement class | Notes |
 |---|---|---|
 | `FileUpload` | [`File`](https://stripe.com/docs/api/files/create?lang=ruby) | There is a [`File`](https://ruby-doc.org/core-2.6/File.html) class in Ruby's stdlib. You can use `Stripe::File` to remove ambiguity. |
-| `IssuerFraudWarning` | [`Radar::EarlyFraudWarning`](https://stripe.com/docs/api/early_fraud_warnings/retrieve?lang=ruby) | - | 
+| `IssuerFraudRecord` | [`Radar::EarlyFraudWarning`](https://stripe.com/docs/api/early_fraud_warnings/retrieve?lang=ruby) | - | 
 
 ### Removed methods
 
