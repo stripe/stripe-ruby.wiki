@@ -6,7 +6,7 @@ Version 5 of the `stripe` Ruby gem contains a large number of changes. This guid
   - [Removed classes](#removed-classes)
   - [Removed methods](#removed-methods)
   - [Faraday removal](#faraday-removal)
-  - [`Stripe::Customer#delete_discount`](Stripe::Customer#delete_discount`)
+  - [`Stripe::Customer#delete_discount`](#stripecustomerdelete_discount)
 
 ## Breaking changes
 
