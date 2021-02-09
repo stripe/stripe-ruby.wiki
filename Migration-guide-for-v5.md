@@ -58,3 +58,7 @@ Specifically:
 * Connections are now persistent by default, so there's no need to configure a specific adapter as you may have done with Faraday.
 * If you were overriding connections to use Faraday's Rack adapter, consider using [webmock](https://github.com/bblimke/webmock) instead.
 * There is no direct replacement for Faraday middleware. If you were using it for something that's difficult to reimplement under the new system, [open an issue](https://github.com/stripe/stripe-ruby/issues/new) and we'll take a closer look to see if we can come up with an alternative.
+
+### `Stripe::Customer#delete_discount`
+
+The `Stripe::Customer#delete_discount` method used to return the customer object for which the discount has been deleted. It now returns the discount which was deleted instead. The underlying customer object must also be refreshed manually (by using `#refresh` for example) to reflect the deleted discount.
