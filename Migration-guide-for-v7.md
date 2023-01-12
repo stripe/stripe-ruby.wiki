@@ -16,7 +16,7 @@
     # change from
     Stripe::Subscription::delete("sub_12345")
     # to
-    Stripe::Subscription::cancel("sub_12345")
+    Stripe::Subscription.cancel("sub_12345")
     ```
 
 ## Removed
