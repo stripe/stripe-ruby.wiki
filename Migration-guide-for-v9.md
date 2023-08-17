@@ -1,4 +1,3 @@
-# DRAFT (v9 is not yet released)
 # Version pinning
 In stripe-ruby v9, the library is now "pinned" to Stripe API Version `2023-08-16`. This means, unless you are explicitly specifying an API version, you must modify your Stripe integration to be compatible with `2023-08-16` to upgrade.
 
