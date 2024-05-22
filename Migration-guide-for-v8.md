@@ -15,6 +15,7 @@
   refund = Stripe::Refund.retrieve("re_123")
   refund.description = nil
   refund.save
+  ```
 
 
 ### ⚠️ Removed
