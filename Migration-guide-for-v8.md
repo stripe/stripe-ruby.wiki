@@ -15,6 +15,19 @@
   refund = Stripe::Refund.retrieve("re_123")
   refund.description = nil
   refund.save
+
+
+### ⚠️ Removed
+- Removed deprecated `Sku` resource.
+- Removed deprecated `Orders` resource.
+- Removed deprecated `delete` method on `Subscription` resource. Please use `cancel` method instead.
+  ```ruby
+  # before
+  Stripe::Subscription::delete("sub_12345")
+
+  # after
+  Stripe::Subscription::cancel("sub_12345")
+  ```
   
   # after
   Stripe::Refund.update("re_123", description: "")
