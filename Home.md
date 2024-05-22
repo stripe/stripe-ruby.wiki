@@ -1,11 +1,30 @@
+Welcome to the stripe-ruby wiki!
+
 ### Resources
-- [Documentation](http://rubydoc.info/gems/stripe/frames/index)
+- [Documentation on RubyDoc](http://rubydoc.info/gems/stripe/frames/index)
 - [Railscasts episode on Stripe](http://railscasts.com/episodes/288-billing-with-stripe)
 
 ### Migration guides for newer major versions
-* [Migration guide for v10](wiki/Migration-guide-for-v10)
-* [Migration guide for v9](wiki/Migration-guide-for-v9)
-* [Migration guide for v8](wiki/Migration-guide-for-v8)
-* [Migration guide for v7](wiki/Migration-guide-for-v7)
-* [Migration Guide for v6](wiki/Migration-Guide-for-v6)
-* [Migration guide for v5](wiki/Migration-guide-for-v5)
+
+
+Every time there is a breaking change in the Stripe API, they are shipped under a new API version.
+From version 9 onwards, the stripe-ruby SDK will use the Stripe API version that is latest at the time of the SDK release. 
+Therefore we will release a new major version of the stripe-ruby SDK every time a new API version is released.
+
+Below is a list of major versions of the stripe-ruby SDK (from Aug 2023 onwards) and the API version they map to along with the changelog you should carefully read while upgrading. We may link to the migration guide instead of the changelog if it is more readable or the changes are more extensive and need more guidance to follow through.
+
+Major version | API Version | Changelog
+-----|----|-----
+11 | 2024-04-10 | [Changelog for v11](https://github.com/stripe/stripe-ruby/blob/master/CHANGELOG.md#1100---2024-04-10)
+10 | 2023-10-16 | [Changelog for v10](https://github.com/stripe/stripe-ruby/blob/master/CHANGELOG.md#1000---2023-10-16)
+9 | 2023-08-16 | [Migration guide for v9](https://github.com/stripe/stripe-ruby/wiki/Migration-guide-for-v9)
+
+Below are the changelog/migration guides for previous major versions of the stripe-ruby SDK
+
+Major version | Changelog
+------|-----
+8 | [Migration guide for v8](https://github.com/stripe/stripe-ruby/wiki/Migration-guide-for-v8)
+7 | [Migration guide for v7](https://github.com/stripe/stripe-ruby/wiki/Migration-guide-for-v7)
+6 | [Migration guide for v6](https://github.com/stripe/stripe-ruby/wiki/Migration-guide-for-v6)
+5 | [Migration guide for v5](https://github.com/stripe/stripe-ruby/wiki/Migration-guide-for-v5)
+
