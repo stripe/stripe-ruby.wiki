@@ -15,6 +15,7 @@ Below is a list of major versions of the stripe-ruby SDK (from Aug 2023 onwards)
 
 Major version | API Version | Changelog
 -----|----|-----
+12 | 2024-06-20 | [Changelog for v12](https://github.com/stripe/stripe-ruby/blob/master/CHANGELOG.md#1200---2024-06-20)
 11 | 2024-04-10 | [Changelog for v11](https://github.com/stripe/stripe-ruby/blob/master/CHANGELOG.md#1100---2024-04-10)
 10 | 2023-10-16 | [Changelog for v10](https://github.com/stripe/stripe-ruby/blob/master/CHANGELOG.md#1000---2023-10-16)
 9 | 2023-08-16 | [Migration guide for v9](https://github.com/stripe/stripe-ruby/wiki/Migration-guide-for-v9)
