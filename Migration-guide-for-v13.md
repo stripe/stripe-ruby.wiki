@@ -36,7 +36,7 @@ To migrate from a resource-based to service-based pattern:
    )
    ```
    
-2. Convert class resource method calls to `StripeClient` calls. Parameters and options are still passed in the same way as in the resource-based pattern.
+2. Convert class resource method calls to `StripeClient` calls. Parameters and options are still passed in the same way as in the resource-based pattern. Services are available under either the `v1` or `v2` accessors.
 
    **Before**
    ```ruby
