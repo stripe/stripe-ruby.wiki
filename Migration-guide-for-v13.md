@@ -30,7 +30,7 @@ To migrate from a resource-based to service-based pattern:
 
    **After**
    ```ruby
-   client = Stripe::StripeClient(
+   client = Stripe::StripeClient.new(
      "sk_test_123",
      stripe_version: "2022-11-15",
    )
@@ -45,7 +45,7 @@ To migrate from a resource-based to service-based pattern:
 
    **After**
    ```ruby
-   customer = client.customers.create({email: "jenny.rosen@example.com"}, {stripe_account: "acct_123"})
+   customer = client.v1.customers.create({email: "jenny.rosen@example.com"}, {stripe_account: "acct_123"})
    ```
 3. Convert instance resource method calls to `StripeClient` calls.
 
@@ -57,7 +57,7 @@ To migrate from a resource-based to service-based pattern:
 
    **After**
    ```ruby
-   client.customers.delete("cus_123");
+   client.v1.customers.delete("cus_123");
     ```
 4. Convert _nested_ resource operations to `StripeClient` calls.
 
@@ -72,27 +72,11 @@ To migrate from a resource-based to service-based pattern:
    
    **After**
    ```ruby
-   customer = client.customers.balance_transactions.list(
+   customer = client.v1.customers.balance_transactions.list(
      "cus_123",
      {"limit": 3},
      {"stripe_version": "2022-11-15"},
    );
-   ```
-   
-5. To construct a webhook event, use the `StripeClient.parse_snapshot_event()` method:
-
-   **Before**
-   ```ruby
-   event = Stripe::Webhook.construct_event(
-     payload, sig_header, secret
-   )
-   ```
-   
-   **After**
-   ```ruby
-   event = client.parse_snapshot_event(
-     payload, sig_header, secret
-   )
    ```
   
 ### `StripeClient#request`
@@ -131,7 +115,7 @@ resp = client.raw_request(
 If you need the raw `StripeResponse` instead, you can access it via the `last_response` property on deserialized objects:
 
 ```ruby
-charge = client.charge.create(...)
+charge = client.v1.charges.create(...)
 charge.last_response
 ```
 
@@ -171,12 +155,12 @@ charge.last_response
 * Change parameters to `APIRequestor.execute_request` (previously `StripeClient.execute_request`). It now returns all request options from our internal request framework as the second value in the returned tuple, instead of only the API key used:
   ```ruby
   # Before
-  obj, api_key = StripeClient.execute_request(method, path, api_base: nil,
+  obj, api_key = StripeClient.new.execute_request(method, path, api_base: nil,
                                               api_key: nil, headers: {}, params: {}, usage: [])
 
   # is now, with base_address being one of [:api, :files, :connect, :meter_events]
 
-  obj, opts = APIRequestor.execute_request(method, path, base_address,
+  obj, opts = APIRequestor.new.execute_request(method, path, base_address,
                                           params: {}, opts: {}, usage: [])
   puts(opts) # will output {api_key: "sk_test_123", stripe_account: "acct_123"}
   ```
