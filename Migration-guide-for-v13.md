@@ -17,7 +17,7 @@ To migrate from a resource-based to service-based pattern:
 
    **After**
    ```ruby
-   client = Stripe::StripeClient("sk_test_123")
+   client = Stripe::StripeClient.new("sk_test_123")
    ```
    
     You can also pass in previously configurable global options as keyword arguments into the `StripeClient` constructor (link TKTK). For configurable options that are not specified or not currently available on `StripeClient`, we fall back to the global `StripeConfiguration`.
