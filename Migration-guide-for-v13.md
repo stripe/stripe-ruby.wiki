@@ -20,7 +20,7 @@ To migrate from a resource-based to service-based pattern:
    client = Stripe::StripeClient.new("sk_test_123")
    ```
    
-    You can also pass in previously configurable global options as keyword arguments into the `StripeClient` constructor (link TKTK). For configurable options that are not specified or not currently available on `StripeClient`, we fall back to the global `StripeConfiguration`.
+    You can also pass in previously configurable global options as keyword arguments into the `StripeClient` [constructor](https://github.com/stripe/stripe-ruby/blob/7227c8873bd1e31c0341719572544a44e1c029cd/lib/stripe/stripe_client.rb#L14). As of v13.3.1, for configurable options that are not specified or not currently available on `StripeClient`, we fall back to the global `StripeConfiguration`. 
 
    **Before**
    ```ruby
