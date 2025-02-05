@@ -3,9 +3,11 @@ In stripe-ruby v13, we have renamed the `StripeClient` requestor interface to `A
 
 1. No global config: you can simultaneously use multiple clients with different configuration options (such as API keys)
 2. No extra API calls. All API endpoints can be accessed with a single method call. You don't have to call retrieve before doing an update.
-3. No static methods for easier mocking
+3. No static methods results in easier mocking
 
 ## How to upgrade
+
+By the end of 2025, the resource-based call pattern will be officially deprecated, and new API endpoints will exclusively utilize the service-based call pattern. While there are no plans to completely remove the deprecated resource-based call patterns, we strongly recommend migrating to the new service-based pattern as you begin to use new APIs. This will help you avoid mixing the two patterns in your integration, which can lead to confusion as you maintain your code.
 
 To migrate from a resource-based to service-based pattern:
 1. Initialize a `StripeClient` instance. It is required to pass an api key as the first positional argument of StripeClient.
