@@ -69,7 +69,7 @@ client.v1.customers.create(
 )
 ```
 
-### Versioning Policy
+## Versioning Policy
 
 We release type changes in minor releases. While stripe-ruby follows semantic versioning, our semantic
 versions describe the runtime behavior of the library alone. Our type annotations are not reflected in the
