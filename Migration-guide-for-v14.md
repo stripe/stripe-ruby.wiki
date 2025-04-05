@@ -8,3 +8,5 @@ The new API version comes with a quite a few breaking changes, most notably:
 Please review our [API changelog for 2025-03-31.basil](https://docs.stripe.com/changelog/basil#2025-03-31.basil) to understand all the breaking changes to the Stripe API, the reasons behind them and potential alternatives.
 
 The [Ruby SDK specific changelog for v14](https://github.com/stripe/stripe-node/blob/master/CHANGELOG.md#1800---2025-04-01) will have the corresponding changes in the SDKs as well as SDK specific breaking changes.
+
+We have also added [static type annotations in this release](https://github.com/stripe/stripe-ruby/wiki/Static-Type-Annotations), so do check it out!
