@@ -20,7 +20,7 @@ This is a non-breaking change for users who want to take advantage of these type
   ```
   * The RBIs provide type annotations as well:
     ```ruby
-    # =========checkout_session.rb=========
+    # =========checkout_session.rbi=========
 
     # The client secret of this Customer Session. Used on the client to set up secure access to the given `customer`.
     #
