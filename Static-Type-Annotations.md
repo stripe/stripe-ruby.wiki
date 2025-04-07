@@ -31,7 +31,7 @@ This is a non-breaking change for users who want to take advantage of these type
     sig { returns(Components) }
     attr_reader :components
     ```
-* There are now explicit param classes with attributes defined for each param, available both in resources and services. With the Sorbet annotation, example from CustomerSession::CreateParams:
+* There are now explicit param classes with attributes defined for each param, which provide information about types and whether they are required or optional, available both in resources and services. With the Sorbet annotation, example from CustomerSession::CreateParams:
   ```ruby
   class CreateParams < Stripe::RequestParams
     class Components < Stripe::RequestParams
@@ -39,8 +39,8 @@ This is a non-breaking change for users who want to take advantage of these type
     end
 
     # Configuration for buy button.
-    sig { returns(T.nilable(::Stripe::CustomerSession::CreateParams::Components::BuyButton)) }
-    attr_accessor :buy_button
+    sig { returns(T.nilable(::Stripe::CustomerSession::CreateParams::Components)) }
+    attr_accessor :components
   end
   ```
 * If you use an editor that has Sorbet support set up, you can see better type hints and errors when using stripe-ruby.
