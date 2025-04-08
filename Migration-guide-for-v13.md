@@ -7,7 +7,7 @@ In stripe-ruby v13, we have renamed the `StripeClient` requestor interface to `A
 
 ## How to upgrade
 
-While there are no plans yet to completely remove the previous resource-based call patterns, we strongly recommend migrating to the new service-based pattern as you begin to use new APIs. This will help you avoid mixing the two patterns in your integration, which can lead to confusion as you maintain your code.
+While there are no plans yet to completely remove the previous resource-based call pattern, it will be deprecated soon and new API endpoints will be supported only in the new pattern. We strongly recommend migrating to the new service-based pattern as you begin to use new APIs. This will help you avoid mixing the two patterns in your integration, which can lead to confusion as you maintain your code.
 
 To migrate from a resource-based to service-based pattern:
 1. Initialize a `StripeClient` instance. It is required to pass an api key as the first positional argument of StripeClient.
