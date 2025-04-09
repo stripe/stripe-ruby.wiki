@@ -1,4 +1,6 @@
-The v14 of the Ruby SDK uses the API version `2025-03-31.basil`. If the format of this API version looks new to you, see our [new API release process](https://stripe.com/blog/introducing-stripes-new-api-release-process)
+The v14 and v15 of the Ruby SDK uses the API version `2025-03-31.basil`. If the format of this API version looks new to you, see our [new API release process](https://stripe.com/blog/introducing-stripes-new-api-release-process)
+
+v15 makes one breaking change over v14. If you are using the RequestParams object `Stripe::V2::Core::EventService::ListParams`, the field `object_id` has been renamed to `object_id_`. We recommend using v15 to avoid overwriting Ruby's native `object_id` for this parameter.
 
 The new API version comes with a quite a few breaking changes, most notably:
 * Billing changes: We removed or reorganized a number of capabilities, including legacy usage-based billing and a migration from the Upcoming Invoice API to the Create Preview API. Many of these breaking changes are preparing our APIs for future updates later this year in the Basil release.
