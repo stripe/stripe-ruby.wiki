@@ -63,10 +63,11 @@ client.v1.customers.create(
 )
 
 # using params class
-client.v1.customers.create(
-  # This will have per-param type checking
-  CustomerService::CreateParams.new(name: "John Doe", email: "john@example.com")
-)
+
+# This will have per-param type checking
+params = CustomerService::CreateParams.new(name: "John Doe", email: "john@example.com")
+
+client.v1.customers.create(**params)
 ```
 
 ## Versioning Policy
