@@ -3,9 +3,9 @@
 
 This version uses API version `2026-09-30.endive`. If the format of this API version looks new to you, see our new [API release process](https://stripe.com/blog/introducing-stripes-new-api-release-process).
 
-Please review our API changelog for `2026-09-30.endive` to understand all the breaking changes to the Stripe API, the reasons behind them and potential alternatives.
+Please review our API changelog for [`2026-09-30.endive`](https://docs.stripe.com/changelog/2026-09-30.endive) to understand all the breaking changes to the Stripe API, the reasons behind them and potential alternatives.
 
-The Ruby SDK specific [changelog for v20](https://github.com/stripe/stripe-ruby/blob/master/CHANGELOG.md) has the corresponding changes in the SDKs as well as SDK specific breaking changes.
+The Ruby SDK specific [changelog for v20](https://github.com/stripe/stripe-ruby/blob/master/CHANGELOG.md#20-0-0) has the corresponding changes in the SDKs as well as SDK specific breaking changes.
 
 ## Minimum Ruby version raised to 3.0
 
@@ -32,4 +32,3 @@ reversal.is_a?(Stripe::TransferReversal)
 ```
 
 The methods for creating, retrieving, updating, and listing transfer reversals have not changed. Code that only calls those methods and reads attributes from the returned object does not require an update.
-
