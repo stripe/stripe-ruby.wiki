@@ -1,5 +1,3 @@
-# Migration guide for v21
-
 This version uses API version `2026-10-28.endive`. If the format of this API version looks new to you, see our new [API release process](https://stripe.com/blog/introducing-stripes-new-api-release-process).
 
 ## API keys are no longer preserved in Marshal and YAML dumps of StripeObjects
